@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafi Fadhil - Digital Business Portfolio</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --royal-blue: #1A2E75;
+            --gold-light: #F2C94C;
+            --dark-midnight: #0B0F1A;
+            --silver-white: #F5F8FF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-midnight);
+            color: var(--silver-white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+        }
+        
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-midnight) 0%, var(--royal-blue) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(242, 201, 76, 0.2);
+            border-top: 4px solid var(--gold-light);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 30px rgba(242, 201, 76, 0.5);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Particles Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold-light);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 6s infinite;
+            box-shadow: 0 0 10px var(--gold-light);
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                opacity: 0;
+                transform: translateY(0) translateX(0);
+            }
+            50% { 
+                opacity: 0.8;
+                transform: translateY(-100px) translateX(50px);
+            }
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            padding: 20px 0;
+            background: transparent;
+            transition: all 0.4s ease;
+            z-index: 1000;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(11, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 5px 30px rgba(242, 201, 76, 0.2);
+            border-bottom: 2px solid rgba(242, 201, 76, 0.3);
+        }
+        
+        .navbar-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-light) !important;
+            text-shadow: 0 0 20px rgba(242, 201, 76, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 30px rgba(242, 201, 76, 0.8);
+        }
+        
+        .navbar-nav .nav-link {
+            color: var(--silver-white) !important;
+            font-weight: 500;
+            margin: 0 15px;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-light);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--gold-light);
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--gold-light) !important;
+        }
+        
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .navbar-toggler {
+            border: 2px solid var(--gold-light);
+            padding: 8px 12px;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: 0 0 20px rgba(242, 201, 76, 0.5);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23F2C94C' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark-midnight) 0%, #1a2555 50%, var(--royal-blue) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 80px 0 60px;
+            overflow: hidden;
+        }
+        
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(242, 201, 76, 0.15) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-text {
+            opacity: 0;
+            animation: fadeInRight 1s ease forwards 0.5s;
+        }
+        
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(242, 201, 76, 0.5);
+        }
+        
+        .hero-text h2 {
+            font-size: 2rem;
+            color: var(--gold-light);
+            margin-bottom: 15px;
+        }
+        
+        .hero-text .subtitle {
+            font-size: 1.1rem;
+            color: #a8b3d4;
+            margin-bottom: 30px;
+        }
+        
+        .hero-text .role {
+            font-size: 1rem;
+            color: var(--silver-white);
+            line-height: 1.8;
+        }
+        
+        .hero-image {
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.7s;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(242, 201, 76, 0.4));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        
+        .hero-image:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 25px 50px rgba(242, 201, 76, 0.6));
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Social Links */
+        .social-links {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 30px;
+            background: rgba(26, 46, 117, 0.5);
+            border: 2px solid var(--gold-light);
+            border-radius: 50px;
+            color: var(--silver-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .social-btn:hover {
+            background: rgba(242, 201, 76, 0.2);
+            box-shadow: 0 0 30px rgba(242, 201, 76, 0.6);
+            transform: translateY(-3px);
+            color: var(--gold-light);
+        }
+        
+        .social-btn i {
+            font-size: 1.3rem;
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--gold-light);
+            text-shadow: 0 0 20px rgba(242, 201, 76, 0.5);
+        }
+        
+        /* About Section */
+        #about {
+            background: linear-gradient(180deg, var(--royal-blue) 0%, var(--dark-midnight) 100%);
+        }
+        
+        .about-card {
+            background: rgba(26, 46, 117, 0.3);
+            border: 2px solid rgba(242, 201, 76, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .about-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .about-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .about-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .about-card ul li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05rem;
+        }
+        
+        .about-card ul li::before {
+            content: '⚔️';
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Skills Section */
+        #skills {
+            background: var(--dark-midnight);
+        }
+        
+        .skill-item {
+            margin-bottom: 35px;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease;
+        }
+        
+        .skill-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .skill-bar {
+            height: 25px;
+            background: rgba(26, 46, 117, 0.3);
+            border-radius: 50px;
+            overflow: hidden;
+            border: 2px solid rgba(242, 201, 76, 0.3);
+            position: relative;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--royal-blue) 0%, var(--gold-light) 100%);
+            border-radius: 50px;
+            width: 0;
+            transition: width 1.5s ease;
+            box-shadow: 0 0 20px rgba(242, 201, 76, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            100% { left: 100%; }
+        }
+        
+        /* Portfolio Section */
+        #portfolio {
+            background: linear-gradient(180deg, var(--dark-midnight) 0%, var(--royal-blue) 100%);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-card {
+            background: rgba(26, 46, 117, 0.3);
+            border: 2px solid rgba(242, 201, 76, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -100%;
+            width: 30px;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            transform: translateY(-50%) rotate(20deg);
+            transition: left 0.6s ease;
+        }
+        
+        .portfolio-card:hover::before {
+            left: 100%;
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(242, 201, 76, 0.4);
+            border-color: var(--gold-light);
+        }
+        
+        .portfolio-card i {
+            font-size: 3rem;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+        }
+        
+        .portfolio-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--silver-white);
+        }
+        
+        .portfolio-card p {
+            color: #a8b3d4;
+            font-size: 0.95rem;
+        }
+        
+        /* Videos Section */
+        #videos {
+            background: linear-gradient(180deg, var(--royal-blue) 0%, var(--dark-midnight) 100%);
+        }
+        
+        .gallery-slider {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.8s ease;
+        }
+        
+        .gallery-slider.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .slider-container {
+            position: relative;
+            border-radius: 20px;
+            border: 3px solid rgba(242, 201, 76, 0.4);
+            box-shadow: 0 20px 60px rgba(242, 201, 76, 0.3);
+            background: rgba(26, 46, 117, 0.3);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        
+        .slider-container img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 60px;
+            height: 60px;
+            background: rgba(26, 46, 117, 0.8);
+            border: 2px solid var(--gold-light);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.9;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-control-prev {
+            left: 20px;
+        }
+        
+        .carousel-control-next {
+            right: 20px;
+        }
+        
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+            background: rgba(242, 201, 76, 0.3);
+            box-shadow: 0 0 30px rgba(242, 201, 76, 0.6);
+        }
+        
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 30px;
+            height: 30px;
+            filter: brightness(0) invert(1);
+        }
+        
+        .carousel-indicators {
+            bottom: 20px;
+        }
+        
+        .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--gold-light);
+            border: 2px solid var(--royal-blue);
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-indicators .active {
+            opacity: 1;
+            box-shadow: 0 0 15px var(--gold-light);
+        }
+        
+        .gallery-description {
+            margin-top: 30px;
+            text-align: center;
+            background: rgba(26, 46, 117, 0.3);
+            border: 2px solid rgba(242, 201, 76, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .gallery-description h3 {
+            color: var(--gold-light);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .gallery-description p {
+            color: #a8b3d4;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        
+        /* Footer */
+        #footer {
+            background: var(--dark-midnight);
+            padding: 60px 0 30px;
+            position: relative;
+            border-top: 2px solid rgba(242, 201, 76, 0.3);
+        }
+        
+        #footer::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(242, 201, 76, 0.1) 0%, transparent 70%);
+            transform: translateX(-50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .footer-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-social {
+            margin-bottom: 30px;
+        }
+        
+        .footer-info p {
+            margin: 10px 0;
+            color: #a8b3d4;
+        }
+        
+        .footer-info .creator {
+            color: var(--gold-light);
+            font-weight: 500;
+            margin-top: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-text h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero-text {
+                text-align: center;
+                margin-bottom: 40px;
+            }
+            
+            .hero-image {
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .slider-container img {
+                height: 300px;
+            }
+            
+            .carousel-control-prev,
+            .carousel-control-next {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .carousel-control-prev {
+                left: 10px;
+            }
+            
+            .carousel-control-next {
+                right: 10px;
+            }
+        }
+        
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+    </div>
+    
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#hero">
+                <span class="brand-text">Rafi Fadhil</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#videos">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#footer">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-md-12">
+                    <div class="hero-text">
+                        <h1>Halo,</h1>
+                        <h2>Saya Rafi Fadhil Fajar Abdullah</h2>
+                        <p class="subtitle">Mahasiswa Digital Business Semester 5</p>
+                        <div class="role">
+                            <p><strong>Peran saya:</strong></p>
+                            <p>Digital Business Student | Creative Thinker | UI/UX & Branding Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-12">
+                    <div class="hero-image text-center">
+                        <img src="assets/img/fotoo1-removebg-preview.png" alt="Rafi Fadhil">
+                        <div class="social-links">
+                            <a href="https://wa.me/6285945365017" target="_blank" class="social-btn">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a href="https://www.instagram.com/wataszilleufayy07?igsh=eDhwbjZvbTJ6Mzdr" target="_blank" class="social-btn">
+                                <i class="fab fa-instagram"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="https://www.tiktok.com/@leufayy?_r=1&_t=ZS-91fDLENiVAG" target="_blank" class="social-btn">
+                                <i class="fab fa-tiktok"></i>
+                                <span>TikTok</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Tentang Saya</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="about-card scroll-reveal">
+                        <p>Saya Rafi, mahasiswa Digital Business semester 5 yang berfokus pada pengembangan kompetensi di bidang digital dengan berbagai keahlian:</p>
+                        <ul>
+                            <li>Strategi digital</li>
+                            <li>UI/UX</li>
+                            <li>Branding & desain kreatif</li>
+                            <li>Analisis bisnis</li>
+                            <li>Konten & multimedia</li>
+                        </ul>
+                        <p style="margin-top: 20px;">Saya memiliki passion dalam menciptakan solusi digital yang inovatif dan user-friendly, serta terus belajar mengikuti perkembangan teknologi dan tren bisnis digital.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Skills & Expertise</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="skill-item scroll-reveal">
+                        <div class="skill-name">
+                            <span>Digital Marketing Strategy</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="85"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item scroll-reveal">
+                        <div class="skill-name">
+                            <span>UI/UX Design</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item scroll-reveal">
+                        <div class="skill-name">
+                            <span>Creative Production</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="90"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item scroll-reveal">
+                        <div class="skill-name">
+                            <span>Business Analysis</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="88"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item scroll-reveal">
+                        <div class="skill-name">
+                            <span>Multimedia Editing</span>
+                            <span>82%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="82"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Portfolio & Projects</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card scroll-reveal">
+                    <i class="fas fa-pencil-ruler"></i>
+                    <h3>Desain UI/UX</h3>
+                    <p>Merancang antarmuka pengguna yang intuitif dan menarik untuk berbagai aplikasi digital</p>
+                </div>
+                
+                <div class="portfolio-card scroll-reveal">
+                    <i class="fas fa-palette"></i>
+                    <h3>Branding</h3>
+                    <p>Membangun identitas visual dan strategi branding yang kuat untuk bisnis</p>
+                </div>
+                
+                <div class="portfolio-card scroll-reveal">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Project Bisnis Digital</h3>
+                    <p>Mengembangkan strategi dan implementasi bisnis digital yang efektif</p>
+                </div>
+                
+                <div class="portfolio-card scroll-reveal">
+                    <i class="fas fa-database"></i>
+                    <h3>Sistem Informasi Manajemen</h3>
+                    <p>Merancang sistem informasi untuk optimalisasi proses bisnis</p>
+                </div>
+                
+                <div class="portfolio-card scroll-reveal">
+                    <i class="fas fa-brain"></i>
+                    <h3>Project RapidMiner</h3>
+                    <p>Analisis data dan machine learning untuk insight bisnis</p>
+                </div>
+                
+                <div class="portfolio-card scroll-reveal">
+                    <i class="fas fa-video"></i>
+                    <h3>Konten Kreatif</h3>
+                    <p>Produksi konten multimedia yang engaging dan berkualitas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="videos">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Photo Gallery</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="gallery-slider scroll-reveal">
+                        <div id="photoCarousel" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                                <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                                <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                                <button type="button" data-bs-target="#photoCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                            </div>
+                            <div class="carousel-inner slider-container">
+                                <div class="carousel-item active">
+                                    <img src="assets/img/6ec56368ec88118d57fa668e4812819d.jpg" alt="Gallery Photo 1">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="assets/img/57df33b3eb8f88896df272fe8d9cb7eb.jpg" alt="Gallery Photo 2">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="assets/img/74e88754ff37309cb343f97e04bf5e07.jpg" alt="Gallery Photo 3">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="assets/img/b7cbab3ee37f38709e44696a743d004e.jpg" alt="Gallery Photo 4">
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#photoCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                        <div class="gallery-description scroll-reveal">
+                            <h3>Dokumentasi & Momen</h3>
+                            <p>Kumpulan foto yang menampilkan perjalanan saya di dunia digital business dan kreativitas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-social">
+                    <a href="https://wa.me/6285945365017" target="_blank" class="social-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="https://www.instagram.com/wataszilleufayy07?igsh=eDhwbjZvbTJ6Mzdr" target="_blank" class="social-btn">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@leufayy?_r=1&_t=ZS-91fDLENiVAG" target="_blank" class="social-btn">
+                        <i class="fab fa-tiktok"></i>
+                        <span>TikTok</span>
+                    </a>
+                </div>
+                <div class="footer-info">
+                    <p><strong>Rafi Fadhil Fajar Abdullah</strong></p>
+                    <p>Digital Business Student | UI/UX Enthusiast</p>
+                    <p>&copy; 2025 byrafifadhil. All rights reserved.</p>
+                    <p class="creator">Created by Rafi ✨</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading-screen').classList.add('hidden');
+            }, 1500);
+        });
+        
+        // Create Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        createParticles();
+        
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('mainNav');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Active Nav Link on Scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Close mobile menu after click
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    navbarCollapse.classList.remove('show');
+                }
+            });
+        });
+        
+        // Scroll Reveal Animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.scroll-reveal, .about-card, .skill-item, .portfolio-card');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+        
+        // Skill Bar Animation
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            skillBars.forEach(bar => {
+                const windowHeight = window.innerHeight;
+                const elementTop = bar.getBoundingClientRect().top;
+                
+                if (elementTop < windowHeight - 100) {
+                    const progress = bar.getAttribute('data-progress');
+                    bar.style.width = progress + '%';
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', animateSkillBars);
+        setTimeout(animateSkillBars, 100); // Initial check after load
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Portfolio Card Stagger Animation
+        setTimeout(() => {
+            const portfolioCards = document.querySelectorAll('.portfolio-card');
+            portfolioCards.forEach((card, index) => {
+                card.style.transitionDelay = (index * 0.1) + 's';
+            });
+        }, 100);
+    </script>
+</body>
+</html>
